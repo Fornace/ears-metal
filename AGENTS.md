@@ -3,7 +3,7 @@
 Native C++20 + Metal 4.1 LAION Humaneness Ears Medium (`ears`): voice quality, emotion, vocal bursts and speaker
 vectors per clip. Read `README.md` first; engineering log and measurements: `HANDOFF.md`.
 
-- Build: `make` (Xcode 27, macOS 27+). Parity before any change lands, on the 24-clip set (`HANDOFF.md`):
+- Build: `make` (Xcode 27, macOS 27+). Parity before any change lands, on the 24-clip set in `~/works/artifacts/ears-metal/parity-20261107/`:
   `tools/compare_json.py` must keep 24/24 identical regions and event spans, all top-1 classes, standardized-score
   error <= 0.0036 and speaker cosine >= 0.9999998; `build/ears taps TAPS` per stage.
 - Benchmarks under `fornace-gpu-lock run`; `build/ears profile TAPS` for encode, heads and per-kernel GPU time.
