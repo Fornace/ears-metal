@@ -19,7 +19,12 @@ State on 2026-11-07: first release `ears-20261107`. Port of `laion/humaneness-ea
 Single clip per GPU pass, one command buffer, barriers between dependent dispatches. Two output slots let `analyze`
 run clip i-1's heads while the GPU encodes clip i; a prefetch thread reads clip i+1.
 
-## Parity (24 corpus clips, `~/works/scratch/ears-native/pick24.txt`, six shows)
+## Parity (24 corpus clips, six shows)
+
+The set lives in `~/works/artifacts/ears-metal/parity-20261107/`: `pick24.txt` (clip paths in
+`~/works/scratch/anime-corpus/clips`), `upstream/p*.json` (upstream `inference.py` results, same order),
+`native24.jsonl` (this release), `upstream_bench.json`. Re-check:
+`build/ears analyze --list pick24.txt > n.jsonl && python3 tools/compare_json.py n.jsonl upstream/p{0..23}.json`.
 
 `tools/compare_json.py` against upstream `inference.py` on CPU fp32:
 - burst regions identical 24/24, event spans identical 24/24, top-1 class 155/155;
