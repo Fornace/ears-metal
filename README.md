@@ -105,7 +105,8 @@ $P -I tools/upstream_bench.py UPSTREAM_DIR bench.json clip1.wav clip2.wav ...   
 | `src/ears.cpp` | weight packing, the encoder dispatch sequence, the CPU heads and event decoding |
 | `src/audio.cpp` | WAV to mono 16 kHz, `resample_poly` |
 | `src/main.cpp` | CLI, JSON, the pipelined batch loop, parity and profile commands |
-| `src/gpu.cpp` | Metal 4 host: MTL4 queue, residency set, argument table, parameter ring |
+| `src/gpu.cpp` | Metal 4 host: MTL4 queue, residency set, argument table, parameter ring, split `commit()` and `wait()` |
+| `host/` | shared host files, git subtree of `Fornace/metal-audio-host`: mmap safetensors and WAV I/O (its `gpu` is not built here) |
 | `tools/pack_meta.py` | builds `ears-meta.safetensors` (filterbank, score statistics, names) from the release |
 | `tools/ears_reference.py`, `tools/compare_json.py`, `tools/upstream_bench.py` | reference taps, JSON comparison, PyTorch timings |
 | `third_party/metal-cpp` | Apple metal-cpp (macOS 27.0.1), Apache-2.0 |

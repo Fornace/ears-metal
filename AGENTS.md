@@ -8,12 +8,15 @@ vectors per clip. Read `README.md` first; engineering log and measurements: `HAN
   error <= 0.0036 and speaker cosine >= 0.9999998; `build/ears taps TAPS` per stage.
 - Benchmarks under `fornace-gpu-lock run`; `build/ears profile TAPS` for encode, heads and per-kernel GPU time.
 - Exact-only: changes that lower parity stay opt-in behind an environment variable (owner, 2026-11-07).
+- `host/` is a squashed git subtree of `Fornace/metal-audio-host`: change those files there, then
+  `git subtree pull --prefix=host matchbox::github/Fornace/metal-audio-host main --squash` and run the parity check.
 
 ## Homes
 
 | What | Where |
 |---|---|
 | Code | `~/works/repos/ears-metal`, `matchbox::github/Fornace/ears-metal` |
+| Shared host files | `host/`, subtree of `~/works/repos/metal-audio-host` (`matchbox::github/Fornace/metal-audio-host`) |
 | Release (binary, metallib, weights, metadata, licences, release.json) | R2 `fornace-models/ears-20261107/`, public `https://pub-06296f388be24ad49bd4b3555598523b.r2.dev/ears-20261107/` |
 | Local install | `~/Models/ears-current` via `~/works/repos/mac-models/install.sh ears` |
 | Release staging copy | `~/works/artifacts/fornace-audio-releases/ears-20261107` |
