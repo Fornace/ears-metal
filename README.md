@@ -30,7 +30,7 @@ group speakers by voice, and check recording quality before or after cleaning wi
 On a Fornace Mac, through the model registry (binary, metallib and weights, BLAKE3-verified):
 
 ```bash
-cd ~/works/repos/mac-models && ./install.sh ears
+cd ~/works/repos/fornace-models && ./install.sh ears
 ~/Models/ears-current/bin/ears analyze clip.wav
 ```
 

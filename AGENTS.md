@@ -18,7 +18,7 @@ vectors per clip. Read `README.md` first; engineering log and measurements: `HAN
 | Code | `~/works/repos/ears-metal`, `matchbox::github/Fornace/ears-metal` |
 | Shared host files | `host/`, subtree of `~/works/repos/metal-audio-host` (`matchbox::github/Fornace/metal-audio-host`) |
 | Release (binary, metallib, weights, metadata, licences, release.json) | R2 `fornace-models/ears-20261107/`, public `https://pub-06296f388be24ad49bd4b3555598523b.r2.dev/ears-20261107/` |
-| Local install | `~/Models/ears-current` via `~/works/repos/mac-models/install.sh ears` |
+| Local install | `~/Models/ears-current` via `~/works/repos/fornace-models/install.sh ears` |
 | Release staging copy | `~/works/artifacts/fornace-audio-releases/ears-20261107` |
 | Upstream | `laion/humaneness-ears-base-medium` @ 81850697 (`medium/`), CC BY 4.0 |
 | Dev models folder | `models/` (git-ignored): `model.safetensors` + `ears-meta.safetensors` |
