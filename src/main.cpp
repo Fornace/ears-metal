@@ -3,6 +3,7 @@
 //   ears taps TAPS.safetensors [IN.wav]                          stage-by-stage parity vs PyTorch fp32 taps
 //   ears profile TAPS.safetensors                                per-kernel GPU times on the taps clip
 #include "audio.h"
+#include "bridge_serve.h"
 #include "ears.h"
 #include "safetensors.h"
 #include <algorithm>
@@ -36,7 +37,7 @@ static std::string first_readable(std::initializer_list<std::string> c) {
 }
 
 struct Args {
-    std::string weights, meta, metallib;
+    std::string weights, meta, metallib, bridge;
     std::vector<std::string> pos;
     float frame_threshold = 0.5f, event_threshold = 0.5f;
     int max_events = 32;
@@ -55,6 +56,7 @@ static Args parse(int argc, char **argv) {
         if (s == "--weights") a.weights = next();
         else if (s == "--meta") a.meta = next();
         else if (s == "--metallib") a.metallib = next();
+        else if (s == "--bridge") a.bridge = next();
         else if (s == "--frame-threshold") a.frame_threshold = std::stof(next());
         else if (s == "--event-threshold") a.event_threshold = std::stof(next());
         else if (s == "--max-events") a.max_events = std::stoi(next());
@@ -353,6 +355,12 @@ int main(int argc, char **argv) {
         if (a.pos.size() >= 2 && a.pos[0] == "analyze") rc = cmd_analyze(a);
         else if (a.pos.size() >= 2 && a.pos[0] == "taps") rc = cmd_taps(a);
         else if (a.pos.size() == 2 && a.pos[0] == "profile") rc = cmd_profile(a);
+        else if (a.pos.size() >= 1 && a.pos[0] == "bridge-serve") {
+            std::string bpath = !a.bridge.empty() ? a.bridge : (a.pos.size() >= 2 ? a.pos[1] : home() + "/works/artifacts/scintilla/platonic-core-20261206/organs/sc11-fornace-ears-bridge.sc11organ");
+            Gpu g(a.metallib);
+            Ears e(g, a.weights, a.meta);
+            rc = run_ears_bridge_serve(e, bpath);
+        }
         else fprintf(stderr, "usage: ears analyze IN.wav [IN2.wav ...] [--list FILE] [--frame-threshold 0.5] [--event-threshold 0.5]\n"
                              "                    [--max-events 32] [--include-frame-probabilities] [--weights W] [--meta M] [--metallib L]\n"
                              "       ears taps TAPS.safetensors [IN.wav]\n"
